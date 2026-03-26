@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Inaya 🌙</title>
+
+<style>
+html, body {
+  margin:0;
+  padding:0;
+  height:100%;
+  overflow:hidden;
+  background: linear-gradient(135deg, #1e1e2f, #3a1c71, #d76d77);
+  font-family: 'Segoe UI', sans-serif;
+  color:white;
+}
+
+body.final {
+  background: linear-gradient(135deg, #1e1e2f, #2b5876);
+}
+
+.page {
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition: opacity 1s ease, transform 1s ease;
+  z-index:2;
+}
+
+.hidden {
+  opacity:0;
+  pointer-events:none;
+  transform: translateY(30px);
+}
+
+.card {
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.3);
+  max-width:340px;
+  text-align:center;
+  animation: glow 4s ease-in-out infinite;
+}
+
+button {
+  margin-top:12px;
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:#ff7aa2;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#ff4d88;
+}
+
+.music-btn {
+  background:#6ed3cf;
+}
+
+img {
+  width:120px;
+  margin-top:15px;
+  opacity:0.9;
+}
+
+.type {
+  white-space: pre-line;
+}
+
+.petal {
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:#ffb6c1;
+  border-radius: 50% 50% 50% 0;
+  opacity:0.7;
+  transform: rotate(45deg);
+  animation: fall linear forwards;
+  pointer-events:none;
+  z-index:0;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity:0; }
+  20% { opacity:0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 10px rgba(255, 182, 193, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(255, 182, 193, 0.6); }
+  100% { box-shadow: 0 0 10px rgba(255, 182, 193, 0.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page" id="p1">
+  <div class="card">
+    <h2>For Inaya 🌙</h2>
+    <p class="type" data-text="Sometimes what you feel isn’t truth… it’s just emotion echoing louder than reality.
+
+And when the heart feels too much at once, it begins to carry things that were never really yours.
+
+So don’t rush this… just stay here for a moment."></p>
+    <button onclick="next(1)">Continue</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p2">
+  <div class="card">
+    <p class="type" data-text="You keep replaying everything in your mind… again and again…
+
+Trying to find the exact moment where you think you went wrong.
+
+But if you look honestly… did you ever intend to hurt anyone?
+
+Or were you just being real… in a moment that didn’t ask you to be anything else?"></p>
+    <img src="hello1.png">
+    <audio id="song1" src="bairan.mp3"></audio>
+    <button class="music-btn" onclick="playSong('song1')">Play Music 🎧</button>
+    <button onclick="next(2)">Next</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p3">
+  <div class="card">
+    <p class="type" data-text="Sometimes people don’t understand what they feel…
+
+And instead of holding it, they place it on someone else.
+
+Slowly… it starts feeling like it was your fault all along.
+
+But not everything you are made to feel… actually belongs to you."></p>
+    <img src="hello2.png">
+    <audio id="song2" src="tum_se_hi.mp3"></audio>
+    <button class="music-btn" onclick="playSong('song2')">Play Music 🎧</button>
+    <button onclick="next(3)">Next</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p4">
+  <div class="card">
+    <p class="type" data-text="You feel deeply.
+
+That’s why it hurts this much.
+
+Not because you did something wrong…
+
+But because your heart doesn’t know how to be careless.
+
+And that softness… even if it feels heavy right now… is not something broken."></p>
+    <img src="hello3.png">
+    <audio id="song3" src="nazm_nazm.mp3"></audio>
+    <button class="music-btn" onclick="playSong('song3')">Play Music 🎧</button>
+    <button onclick="next(4)">Next</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p5">
+  <div class="card">
+    <p class="type" data-text="Listen to this gently…
+
+You didn’t betray anyone.
+
+You didn’t cross something sacred.
+
+You just existed honestly in a moment that was real to you.
+
+And someone else couldn’t hold that truth… so it became something else in their mind."></p>
+    <img src="hello4.png">
+    <audio id="song4" src="ik_lamha.mp3"></audio>
+    <button class="music-btn" onclick="playSong('song4')">Play Music 🎧</button>
+    <button onclick="next(5)">Next</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p6">
+  <div class="card">
+    <p class="type" data-text="Guilt is loud.
+
+It repeats itself until you start believing it.
+
+But truth is quiet… it doesn’t fight, it just stays.
+
+And if you sit with yourself long enough… beneath all the noise…
+
+You will feel it.
+
+You are not the villain in this story.
+
+You are just someone who cared… without knowing it would hurt this way."></p>
+    <img src="hello5.png">
+    <audio id="song5" src="raatein_guzaari.mp3"></audio>
+    <button class="music-btn" onclick="playSong('song5')">Play Music 🎧</button>
+    <button onclick="next(6)">Next</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p7">
+  <div class="card">
+    <p class="type" data-text="And maybe… after all this…
+
+you will slowly begin to breathe again.
+
+Not because everything is fixed…
+
+but because you finally stopped blaming yourself for something that was never yours.
+
+And that… is where healing quietly begins."></p>
+    <img src="hello6.png">
+    <audio id="song6" src="maina.mp3"></audio>
+    <button class="music-btn" onclick="playSong('song6')">Play Music 🎧</button>
+    <button onclick="next(7)">Next</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p8">
+  <div class="card">
+    <p class="type" data-text="And now…
+
+you don’t need to think anymore.
+
+Just breathe.
+
+Not everything needs to be solved tonight…
+
+some things just need to be felt… and slowly let go.
+
+You’re allowed to rest.
+
+You’re allowed to be okay again… in your own time."></p>
+    <button onclick="location.reload()">Start Again 🌙</button>
+  </div>
+</div>
+
+<script>
+function next(n){
+  document.getElementById('p'+n).classList.add('hidden');
+  let nextPage = document.getElementById('p'+(n+1));
+  nextPage.classList.remove('hidden');
+
+  if(n+1 === 8){
+    document.body.classList.add("final");
+  }
+
+  setTimeout(() => {
+    startTyping('p'+(n+1));
+  }, 800);
+}
+
+function playSong(id){
+  document.querySelectorAll('audio').forEach(a=>a.pause());
+  let audio = document.getElementById(id);
+
+  let times = {
+    song1: 48,
+    song2: 215,
+    song3: 71,
+    song4: 200,
+    song5: 136,
+    song6: 91
+  };
+
+  audio.currentTime = times[id] || 0;
+  audio.play();
+}
+
+function createPetal(){
+  const p=document.createElement('div');
+  p.classList.add('petal');
+  document.body.appendChild(p);
+
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.animationDuration=(Math.random()*5+5)+'s';
+
+  setTimeout(()=>p.remove(),10000);
+}
+
+setInterval(createPetal,200);
+
+function typeText(element, text, speed = 45) {
+  element.innerHTML = "";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
+}
+
+function startTyping(pageId) {
+  let page = document.getElementById(pageId);
+  let texts = page.querySelectorAll(".type");
+
+  texts.forEach(el => {
+    let text = el.getAttribute("data-text");
+    typeText(el, text, 45);
+  });
+}
+
+startTyping('p1');
+</script>
+
+</body>
+</html>
